@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Haven BD — Curated Books, Combos & E-Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #18345E;
+      --navy-dark: #102442;
+      --navy-light: #254B85;
+      --gold: #C79B44;
+      --gold-light: #DFB763;
+      --gold-soft: #FBF5E8;
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --text: #142133;
+      --muted: #5C6B82;
+      --border: #E2E7F0;
+      --success: #15803D;
+      --danger: #B91C1C;
+      --shadow-sm: 0 2px 10px rgba(24, 52, 94, 0.05);
+      --shadow-md: 0 12px 28px rgba(24, 52, 94, 0.09);
+      --shadow-lg: 0 22px 48px rgba(16, 36, 66, 0.16);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bn {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .serif-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Top Announcement Bar */
+    .topbar {
+      background: var(--navy-dark);
+      color: #F4F6FA;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(199, 155, 68, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topbar-highlight {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: var(--gold-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .cart-pill {
+      position: relative;
+    }
+
+    .badge-count {
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 58%, #21467A 100%);
+      color: #FFFFFF;
+      padding: 56px 20px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(199, 155, 68, 0.22) 0%, rgba(199, 155, 68, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(199, 155, 68, 0.16);
+      border: 1px solid rgba(199, 155, 68, 0.45);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      color: #DCE5F2;
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-bn-quote {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 26px;
+      color: #F8FAFC;
+      font-size: 0.98rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 540px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+    }
+
+    .stat-box span {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+    }
+
+    /* Hero Logo Card */
+    .hero-badge-card {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid rgba(199, 155, 68, 0.35);
+    }
+
+    .hero-badge-card .featured-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+
+    .hero-badge-card .featured-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 6px 0 16px;
+    }
+
+    .combo-highlight-box {
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .combo-highlight-box strong {
+      color: var(--navy);
+      font-size: 0.9rem;
+      display: block;
+    }
+
+    .combo-highlight-box p {
+      color: var(--text);
+      font-size: 0.82rem;
+      margin: 4px 0 0;
+    }
+
+    /* Section Container */
+    .section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 46px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .search-sort {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .book-cover {
+      height: 196px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      color: #FFFFFF;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .wish-btn {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .wish-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .cover-book-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.28);
+    }
+
+    .cover-book-author {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .book-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .book-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .stock-in {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .stock-out {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .price-now {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .price-old {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    /* Combo Section */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .combo-card {
+      background: linear-gradient(165deg, #FFFFFF 0%, var(--gold-soft) 100%);
+      border: 1.5px solid rgba(199, 155, 68, 0.45);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .combo-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .combo-card h3 {
+      color: var(--navy);
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+
+    .combo-list {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text);
+      display: grid;
+      gap: 5px;
+    }
+
+    .combo-list li::before {
+      content: "✓ ";
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Info Strip */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-box h3 {
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Drawers & Modals */
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 36, 66, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .modal-backdrop {
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .drawer-backdrop.open, .modal-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawer-header, .modal-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .drawer-body, .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: #FAFBFC;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    /* Admin Section */
+    #adminSection {
+      display: none;
+      background: #EEF2F7;
+      border-top: 3px solid var(--gold);
+      padding: 40px 20px 64px;
+    }
+
+    #adminSection.active {
+      display: block;
+    }
+
+    .admin-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 20px 0 26px;
+    }
+
+    .admin-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-stat span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .admin-stat strong {
+      font-size: 1.45rem;
+      color: var(--navy);
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .panel h3 {
+      color: var(--navy);
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--navy);
+      font-weight: 700;
+      background: #F8FAFC;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #D7E0EE;
+      padding: 44px 20px 24px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #9FB0C9;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-left: 4px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 200;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .admin-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receiptPrintArea, #receiptPrintArea * {
+        visibility: visible;
+      }
+      #receiptPrintArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="topbar-highlight">Book Haven BD</span> — Curated Islamic, Self-Development &amp; Thoughtful Books Across Bangladesh
+      </div>
+      <div>
+        Use code <span class="topbar-highlight">HAVEN10</span> for 10% off &bull; Inside Dhaka ৳70 &bull; Outside Dhaka ৳130
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-link" onclick="closeAdminPanel()">
+        <span id="headerLogoSlot"></span>
+        <span class="brand-text-group">
+          <span class="brand-title">Book Haven</span>
+          <span class="brand-sub">&mdash; BD &mdash;</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#booksSection">Books</a>
+        <a href="#combosSection">Combo Packs</a>
+        <a href="#whyUsSection">Why Book Haven</a>
+        <a href="javascript:void(0)" onclick="openTrackModal()">Track Order</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" onclick="openWishlistModal()">
+          Wishlist <span class="badge-count" id="wishCount">0</span>
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="toggleAdminAuth()">
+          Admin
+        </button>
+        <button class="btn btn-primary btn-sm cart-pill" onclick="openCartDrawer()">
+          Cart <span class="badge-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag">Trusted Online Bookstore &bull; Ethical &amp; Reader-First</div>
+        <h1>Read Deeper. Grow Mindfully with <span>Book Haven BD</span></h1>
+        <p>
+          Discover handpicked books in Islamic thought, self-development, personal growth, mystery, and instant PDF editions—delivered nationwide with Cash on Delivery, bKash, and Nagad.
+        </p>
+        <div class="hero-bn-quote bn">
+          &ldquo;ইসলামিক, আত্ম-উন্নয়ন ও চিন্তাশীল পাঠকদের জন্য নির্বাচিত বইয়ের নির্ভরযোগ্য ঠিকানা—সততা ও যত্নের সাথে।&rdquo;
+        </div>
+        <div class="hero-cta-row">
+          <a href="#booksSection" class="btn btn-gold">Explore Books</a>
+          <a href="#combosSection" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.35);">View Combo Offers</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>64 Districts</strong>
+            <span>Nationwide Courier Delivery</span>
+          </div>
+          <div class="stat-box">
+            <strong>Combo Deals</strong>
+            <span>Save Up to 15% on Sets</span>
+          </div>
+          <div class="stat-box">
+            <strong>Instant PDF</strong>
+            <span>Selected Digital Titles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-badge-card">
+        <div id="heroLogoSlot" style="display:flex;justify-content:center;"></div>
+        <div class="featured-title">Book Haven BD Official Store</div>
+        <div class="featured-sub">Authentic prints, protective packaging &amp; transparent pricing in BDT (৳).</div>
+        <div class="combo-highlight-box">
+          <strong>Reader&rsquo;s Growth Combo Pack</strong>
+          <p>Bundle curated self-development &amp; Islamic titles at special combo pricing or apply <strong>HAVEN10</strong> at checkout.</p>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="addComboToCart('combo-growth')">
+          Add Growth Combo to Cart
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Books Catalog -->
+  <section id="booksSection" class="section">
+    <div class="section-header">
+      <div>
+        <h2>Curated Bookshelf</h2>
+        <p>Filter by category, search by title or author, or add directly to your cart.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="search-sort">
+        <input type="text" id="searchInput" class="input" placeholder="Search books or authors..." oninput="renderBooks()" />
+        <select id="sortSelect" onchange="renderBooks()" style="max-width:165px;">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="title">Title: A - Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="books-grid" id="booksGrid"></div>
+  </section>
+
+  <!-- Combo Packs -->
+  <section id="combosSection" class="section" style="padding-top:10px;">
+    <div class="section-header">
+      <div>
+        <h2>Special Combo Packs</h2>
+        <p>Thoughtfully paired book bundles for deeper reading and better value.</p>
+      </div>
+    </div>
+    <div class="combo-grid" id="comboGrid"></div>
+  </section>
+
+  <!-- Why Book Haven BD -->
+  <section id="whyUsSection" class="section" style="padding-top:10px;">
+    <div class="features-grid">
+      <div class="feature-box">
+        <h3>Careful Packaging</h3>
+        <p>Every print order is wrapped securely to protect corners and covers during transit across Bangladesh.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Flexible Payment</h3>
+        <p>Pay via Cash on Delivery, bKash, or Nagad with clear delivery charges: ৳70 Inside Dhaka and ৳130 Outside Dhaka.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Instant Order Receipt</h3>
+        <p>Get an instant order ID after checkout, track status anytime, and print or save your invoice.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Ethical &amp; Curated</h3>
+        <p>Focused on meaningful, beneficial reading for students, youth, families, and lifelong learners.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Panel Section -->
+  <section id="adminSection">
+    <div class="admin-wrap">
+      <div class="section-header">
+        <div>
+          <h2>Book Haven BD — Admin Dashboard</h2>
+          <p>Manage books, stock availability, customer orders, and backup data.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="exportStoreBackup()">Export JSON Backup</button>
+          <button class="btn btn-outline btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
+          <button class="btn btn-primary btn-sm" onclick="closeAdminPanel()">Exit Admin</button>
+        </div>
+      </div>
+
+      <div class="admin-stats" id="adminStats"></div>
+
+      <div class="admin-grid">
+        <div>
+          <div class="panel">
+            <h3>Add New Book</h3>
+            <form id="addBookForm" onsubmit="handleAddBook(event)">
+              <div class="form-group">
+                <label>Book Title</label>
+                <input type="text" id="newBookTitle" class="input" required placeholder="e.g. প্রোডাক্টিভ মুসলিম" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Author</label>
+                  <input type="text" id="newBookAuthor" class="input" required placeholder="Author name" />
+                </div>
+                <div class="form-group">
+                  <label>Category</label>
+                  <select id="newBookCategory">
+                    <option value="Islamic">Islamic</option>
+                    <option value="Self-Development">Self-Development</option>
+                    <option value="Mystery & Fiction">Mystery &amp; Fiction</option>
+                    <option value="PDF E-Books">PDF E-Books</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Price (৳ BDT)</label>
+                  <input type="number" id="newBookPrice" class="input" min="20" required placeholder="320" />
+                </div>
+                <div class="form-group">
+                  <label>Compare Price (৳ Optional)</label>
+                  <input type="number" id="newBookOldPrice" class="input" min="0" placeholder="380" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Short Description</label>
+                <textarea id="newBookDesc" rows="2" placeholder="Brief summary of the book..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Publish Book to Store</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Inventory Management</h3>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Book</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBooksTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Customer Orders</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <span id="footerLogoSlot"></span>
+          <div>
+            <div class="serif-logo" style="font-size:1.5rem;font-weight:700;color:#FFFFFF;line-height:1;">Book Haven</div>
+            <div style="font-size:0.68rem;letter-spacing:2.2px;color:var(--gold-light);font-weight:700;">&mdash; BD &mdash;</div>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;color:#B8C7DE;max-width:380px;">
+          Curated books for thoughtful minds across Bangladesh. Built for readers seeking quality content, honest service, and reliable delivery.
+        </p>
+      </div>
+
+      <div>
+        <h4 style="color:var(--gold-light);margin-bottom:10px;font-size:0.95rem;">Quick Links</h4>
+        <div style="display:grid;gap:7px;font-size:0.88rem;">
+          <a href="#booksSection" style="color:#D7E0EE;text-decoration:none;">Browse Bookshelf</a>
+          <a href="#combosSection" style="color:#D7E0EE;text-decoration:none;">Combo Offers</a>
+          <a href="javascript:void(0)" onclick="openTrackModal()" style="color:#D7E0EE;text-decoration:none;">Track Your Order</a>
+          <a href="javascript:void(0)" onclick="toggleAdminAuth()" style="color:#D7E0EE;text-decoration:none;">Admin Login</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="color:var(--gold-light);margin-bottom:10px;font-size:0.95rem;">Delivery &amp; Payments</h4>
+        <p style="font-size:0.86rem;color:#B8C7DE;">
+          Inside Dhaka: <strong>৳70</strong><br />
+          Outside Dhaka: <strong>৳130</strong><br />
+          Payment: <strong>Cash on Delivery, bKash, Nagad</strong><br />
+          Coupon Code: <strong>HAVEN10</strong> (10% Off)
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="yearSpan"></span> Book Haven BD. All rights reserved.</span>
+      <span>Navy &amp; Gold Brand Edition &bull; Ready for GitHub Pages / Vercel / Netlify</span>
+    </div>
+  </footer>
+
+  <!-- Cart & Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" onclick="backdropClose(event, 'cartDrawer')">
+    <div class="drawer" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <strong>Your Shopping Bag</strong>
+        <button class="close-btn" onclick="closeCartDrawer()">&times;</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-footer">
+        <div style="margin-bottom:10px;">
+          <label style="font-size:0.78rem;font-weight:700;color:var(--navy);display:block;margin-bottom:4px;">Delivery Zone</label>
+          <select id="deliveryZoneSelect" onchange="updateCartSummary()">
+            <option value="dhaka">Inside Dhaka (৳70)</option>
+            <option value="outside">Outside Dhaka (৳130)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="text" id="couponInput" class="input" placeholder="Coupon (try HAVEN10)" />
+          <button class="btn btn-outline btn-sm" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div id="cartSummaryBox"></div>
+        <button class="btn btn-gold" style="width:100%;margin-top:12px;" onclick="openCheckoutModal()">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" onclick="backdropClose(event, 'checkoutModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <strong>Complete Your Order</strong>
+        <button class="close-btn" onclick="closeModal('checkoutModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="checkoutForm" onsubmit="handlePlaceOrder(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="custName" class="input" required placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number (BD) *</label>
+              <input type="tel" id="custPhone" class="input" required placeholder="01XXXXXXXXX" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>District / City *</label>
+              <input type="text" id="custCity" class="input" required placeholder="e.g. Dhaka / Panchagarh" />
+            </div>
+            <div class="form-group">
+              <label>Payment Method *</label>
+              <select id="custPayment">
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Full Delivery Address *</label>
+            <textarea id="custAddress" rows="2" required placeholder="House, road, area, post/thana details..."></textarea>
+          </div>
+          <div id="checkoutReviewBox" style="background:var(--bg);padding:12px;border-radius:10px;margin-bottom:14px;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Detail / Quick View Modal -->
+  <div class="modal-backdrop" id="bookModal" onclick="backdropClose(event, 'bookModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <strong id="bookModalTitle">Book Details</strong>
+        <button class="close-btn" onclick="closeModal('bookModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="bookModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-backdrop" id="wishlistModal" onclick="backdropClose(event, 'wishlistModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <strong>Saved Wishlist</strong>
+        <button class="close-btn" onclick="closeModal('wishlistModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="wishlistModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="modal-backdrop" id="trackModal" onclick="backdropClose(event, 'trackModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <strong>Track Your Order</strong>
+        <button class="close-btn" onclick="closeModal('trackModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input type="text" id="trackInput" class="input" placeholder="Enter Order ID (e.g. BH-1042)" />
+          <button class="btn btn-primary" onclick="searchOrderStatus()">Track</button>
+        </div>
+        <div id="trackResultBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal" onclick="backdropClose(event, 'receiptModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <strong>Order Invoice &amp; Receipt</strong>
+        <button class="close-btn" onclick="closeModal('receiptModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="receiptPrintArea"></div>
+      <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-outline btn-sm" onclick="window.print()">Print Receipt</button>
+        <button class="btn btn-primary btn-sm" onclick="closeModal('receiptModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    // Custom SVG Logo matching the uploaded Navy (#18345E) & Gold (#C79B44) open book with sunburst rays
+    function createBrandLogoSVG(size = 54) {
+      const rays = Array.from({ length: 9 }, (_, i) => {
+        const angle = -76 + i * 19;
+        const rad = (angle * Math.PI) / 180;
+        const cx = 60, cy = 48;
+        const x1 = cx + Math.sin(rad) * 14;
+        const y1 = cy - Math.cos(rad) * 14;
+        const x2 = cx + Math.sin(rad) * 28;
+        const y2 = cy - Math.cos(rad) * 28;
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#C79B44" stroke-width="2.3" stroke-linecap="round"/>`;
+      }).join("");
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Book Haven BD Logo">
+          <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#E5E9F0" stroke-width="2.5"/>
+          ${rays}
+          <path d="M60 56 C46 47, 29 48, 20 53 L20 83 C30 78, 46 78, 60 87 C74 78, 90 78, 100 83 L100 53 C91 48, 74 47, 60 56 Z" fill="#18345E"/>
+          <path d="M60 58 L60 87" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M25 61 L53 63 M25 68 L53 70 M67 63 L95 61 M67 70 L95 68" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+          <path d="M22 86 C35 82, 48 83, 60 91 C72 83, 85 82, 98 86" fill="none" stroke="#C79B44" stroke-width="3" stroke-linecap="round"/>
+          <text x="60" y="106" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="700" fill="#18345E">Book Haven</text>
+        </svg>
+      `;
+    }
+
+    // Set dynamic favicon from SVG logo
+    (function setFavicon() {
+      const svg = encodeURIComponent(createBrandLogoSVG(64));
+      const link = document.createElement("link");
+      link.rel = "icon";
+      link.type = "image/svg+xml";
+      link.href = `data:image/svg+xml,${svg}`;
+      document.head.appendChild(link);
+    })();
+
+    const DEFAULT_BOOKS = [
+      {
+        id: "bk-1",
+        title: "প্রোডাক্টিভ মুসলিম",
+        author: "মোহাম্মাদ ফারেস",
+        category: "Self-Development",
+        price: 340,
+        oldPrice: 400,
+        inStock: true,
+        gradient: "linear-gradient(135deg, #18345E 0%, #2B548E 100%)",
+        desc: "Practical daily habits blending faith, focus, physical energy, and meaningful productivity."
+      },
+      {
+        id: "bk-2",
+        title: "প্যারাডক্সিক্যাল সাজিদ",
+        author: "আরিফ আজাদ",
+        category: "Islamic",
+        price: 290,
+        oldPrice: 350,
+        inStock: true,
+        gradient: "linear-gradient(135deg, #102442 0%, #7C5C1E 100%)",
+        desc: "Thought-provoking dialogues exploring faith, reason, and contemporary philosophical questions."
+      },
+      {
+        id: "bk-3",
+        title: "ডোপামিন ডিটক্স",
+        author: "থিবো মেরিস (অনুবাদ)",
+        category: "Self-Development",
+        price: 220,
+        oldPrice: 260,
+        inStock: true,
+        gradient: "linear-gradient(135deg, #1B3B6B 0%, #3E6B9E 100%)",
+        desc: "A concise guide to resetting digital distractions and rebuilding deep concentration."
+      },
+      {
+        id: "bk-4",
+        title: "সের পাঁচ রহস্য",
+        author: "আলী ইমাম",
+        category: "Mystery & Fiction",
+        price: 250,
+        oldPrice: 300,
+        inStock: true,
+        gradient: "linear-gradient(135deg, #18345E 0%, #4A3520 100%)",
+        desc: "Engaging mystery stories crafted for Bengali readers who love suspense and clever deduction."
+      },
+      {
+        id: "bk-5",
+        title: "সাহাবিদের ইসলামগ্রহণ",
+        author: "সংকলিত ও অনুবাদিত",
+        category: "Islamic",
+        price: 310,
+        oldPrice: 360,
+        inStock: true,
+        gradient: "linear-gradient(135deg, #152D52 0%, #9A7429 100%)",
+        desc: "Inspiring accounts of conviction, sacrifice, and inner transformation among early companions."
+      },
+      {
+        id: "bk-6",
+        title: "Mindset — Study & Focus Guide (PDF)",
+        author: "Book Haven Digital Edition",
+        category: "PDF E-Books",
+        price: 120,
+        oldPrice: 160,
+        inStock: true,
+        gradient: "linear-gradient(135deg, #18345E 0%, #C79B44 100%)",
+        desc: "Clean, high-readability digital PDF edition with structured study notes and reading checklists."
+      }
+    ];
+
+    const COMBOS = [
+      {
+        id: "combo-growth",
+        badge: "SAVE ৳110",
+        title: "Mindful & Productive Reader Combo",
+        items: ["প্রোডাক্টিভ মুসলিম", "ডোপামিন ডিটক্স", "প্যারাডক্সিক্যাল সাজিদ"],
+        price: 740,
+        oldPrice: 850,
+        gradient: "linear-gradient(135deg, #18345E 0%, #29528C 100%)"
+      },
+      {
+        id: "combo-islamic",
+        badge: "POPULAR SET",
+        title: "Faith & Reflection Pack",
+        items: ["সাহাবিদের ইসলামগ্রহণ", "প্যারাডক্সিক্যাল সাজিদ"],
+        price: 530,
+        oldPrice: 600,
+        gradient: "linear-gradient(135deg, #102442 0%, #8E6A23 100%)"
+      }
+    ];
+
+    const STORAGE_KEY = "book_haven_bd_state_v1";
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.books)) {
+          return {
+            books: saved.books,
+            cart: saved.cart || [],
+            wishlist: saved.wishlist || [],
+            orders: saved.orders || [],
+            couponApplied: Boolean(saved.couponApplied),
+            adminUnlocked: false
+          };
+        }
+      } catch (e) {}
+      return {
+        books: DEFAULT_BOOKS,
+        cart: [],
+        wishlist: [],
+        orders: [
+          {
+            id: "BH-1041",
+            customer: "Tanvir Ahmed",
+            phone: "01711000000",
+            city: "Dhaka",
+            address: "Mirpur 10, Dhaka",
+            payment: "Cash on Delivery",
+            zone: "dhaka",
+            subtotal: 630,
+            deliveryFee: 70,
+            discount: 0,
+            total: 700,
+            status: "Confirmed",
+            createdAt: "2026-12-12",
+            items: [{ title: "প্রোডাক্টিভ মুসলিম", price: 340, qty: 1 }, { title: "প্যারাডক্সিক্যাল সাজিদ", price: 290, qty: 1 }]
+          }
+        ],
+        couponApplied: false,
+        adminUnlocked: false
+      };
+    }
+
+    let state = loadState();
+    let activeCategory = "All";
+
+    function saveState() {
+      const toSave = {
+        books: state.books,
+        cart: state.cart,
+        wishlist: state.wishlist,
+        orders: state.orders,
+        couponApplied: state.couponApplied
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.remove("show"), 2600);
+    }
+
+    function renderLogos() {
+      document.getElementById("headerLogoSlot").innerHTML = createBrandLogoSVG(48);
+      document.getElementById("heroLogoSlot").innerHTML = createBrandLogoSVG(112);
+      document.getElementById("footerLogoSlot").innerHTML = createBrandLogoSVG(52);
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+    }
+
+    function renderCategoryTabs() {
+      const categories = ["All", "Islamic", "Self-Development", "Mystery & Fiction", "PDF E-Books"];
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = categories.map(cat => `
+        <button class="cat-btn ${activeCategory === cat ? "active" : ""}" onclick="selectCategory('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+      let list = state.books.filter(b => {
+        const matchCat = activeCategory === "All" || b.category === activeCategory;
+        const matchQuery = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "title") list.sort((a, b) => a.title.localeCompare(b.title));
+
+      const grid = document.getElementById("booksGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;padding:30px;border-radius:14px;text-align:center;color:var(--muted);">No books matched your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(book => {
+        const wished = state.wishlist.includes(book.id);
+        return `
+          <article class="book-card">
+            <div class="book-cover" style="background:${book.gradient || "linear-gradient(135deg, #18345E, #2C5282)"};">
+              <div class="cover-top">
+                <span class="tag-pill">${book.category}</span>
+                <button class="wish-btn ${wished ? "active" : ""}" title="Wishlist" onclick="toggleWishlist('${book.id}')">${wished ? "♥" : "♡"}</button>
+              </div>
+              <div>
+                <div class="cover-book-title bn">${book.title}</div>
+                <div class="cover-book-author">${book.author}</div>
+              </div>
+            </div>
+            <div class="book-body">
+              <div>
+                <div class="book-meta">
+                  <span>${book.author}</span>
+                  <span class="${book.inStock ? "stock-in" : "stock-out"}">${book.inStock ? "In Stock" : "Out of Stock"}</span>
+                </div>
+                <div class="price-row">
+                  <span class="price-now">৳${book.price}</span>
+                  ${book.oldPrice ? `<span class="price-old">৳${book.oldPrice}</span>` : ""}
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary btn-sm" ${!book.inStock ? "disabled style='opacity:0.5;cursor:not-allowed;'" : ""} onclick="addToCart('${book.id}')">
+                  ${book.inStock ? "Add to Cart" : "Sold Out"}
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="openBookModal('${book.id}')">Details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderCombos() {
+      const grid = document.getElementById("comboGrid");
+      grid.innerHTML = COMBOS.map(c => `
+        <div class="combo-card">
+          <div>
+            <span class="combo-badge">${c.badge}</span>
+            <h3 class="bn">${c.title}</h3>
+            <ul class="combo-list">
+              ${c.items.map(item => `<li class="bn">${item}</li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <div class="price-row" style="margin-bottom:12px;">
+              <span class="price-now">৳${c.price}</span>
+              <span class="price-old">৳${c.oldPrice}</span>
+            </div>
+            <button class="btn btn-gold" style="width:100%;" onclick="addComboToCart('${c.id}')">Add Combo to Cart</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book || !book.inStock) return;
+      const existing = state.cart.find(i => i.id === book.id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: book.id, title: book.title, price: book.price, qty: 1 });
+      saveState();
+      updateBadges();
+      showToast(`Added "${book.title}" to cart`);
+    }
+
+    function addComboToCart(comboId) {
+      const combo = COMBOS.find(c => c.id === comboId);
+      if (!combo) return;
+      const existing = state.cart.find(i => i.id === combo.id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id: combo.id, title: combo.title, price: combo.price, qty: 1 });
+      saveState();
+      updateBadges();
+      showToast(`Added "${combo.title}" to cart`);
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.id !== id);
+      saveState();
+      updateBadges();
+      renderCartDrawer();
+    }
+
+    function updateBadges() {
+      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("wishCount").textContent = state.wishlist.length;
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const zone = document.getElementById("deliveryZoneSelect")?.value || "dhaka";
+      const deliveryFee = subtotal > 0 ? (zone === "dhaka" ? 70 : 130) : 0;
+      const discount = state.couponApplied ? Math.round(subtotal * 0.1) : 0;
+      const total = Math.max(0, subtotal - discount + deliveryFee);
+      return { subtotal, zone, deliveryFee, discount, total };
+    }
+
+    function applyCoupon() {
+      const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
+      if (code === "HAVEN10") {
+        state.couponApplied = true;
+        saveState();
+        updateCartSummary();
+        showToast("Coupon HAVEN10 applied (10% off subtotal)");
+      } else {
+        showToast("Invalid code. Try HAVEN10");
+      }
+    }
+
+    function updateCartSummary() {
+      const { subtotal, deliveryFee, discount, total } = getCartTotals();
+      document.getElementById("cartSummaryBox").innerHTML = `
+        <div class="summary-line"><span>Subtotal</span><span>৳${subtotal}</span></div>
+        ${discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>Discount (HAVEN10)</span><span>-৳${discount}</span></div>` : ""}
+        <div class="summary-line"><span>Delivery Charge</span><span>৳${deliveryFee}</span></div>
+        <div class="summary-total"><span>Total Payable</span><span>৳${total}</span></div>
+      `;
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById("cartItemsContainer");
+      if (!state.cart.length) {
+        container.innerHTML = `<div style="text-align:center;padding:40px 10px;color:var(--muted);">Your shopping bag is currently empty.</div>`;
+      } else {
+        container.innerHTML = state.cart.map(item => `
+          <div class="cart-item">
+            <div>
+              <div class="bn" style="font-weight:700;font-size:0.94rem;">${item.title}</div>
+              <div style="font-size:0.82rem;color:var(--muted);">৳${item.price} each</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+              <span style="min-width:20px;text-align:center;font-weight:700;">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      updateCartSummary();
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cartDrawer").classList.remove("open");
+    }
+
+    function openBookModal(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+      document.getElementById("bookModalTitle").textContent = book.title;
+      document.getElementById("bookModalBody").innerHTML = `
+        <div style="background:${book.gradient};color:#fff;padding:22px;border-radius:12px;margin-bottom:16px;">
+          <span class="tag-pill">${book.category}</span>
+          <h3 class="bn" style="font-size:1.5rem;margin-top:10px;">${book.title}</h3>
+          <p style="opacity:0.9;font-size:0.9rem;">By ${book.author}</p>
+        </div>
+        <p style="margin-bottom:14px;color:var(--text);">${book.desc}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div class="price-row">
+            <span class="price-now">৳${book.price}</span>
+            ${book.oldPrice ? `<span class="price-old">৳${book.oldPrice}</span>` : ""}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="toggleWishlist('${book.id}')">Save to Wishlist</button>
+            <button class="btn btn-primary btn-sm" onclick="addToCart('${book.id}');closeModal('bookModal');">Add to Cart</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("bookModal").classList.add("open");
+    }
+
+    function toggleWishlist(bookId) {
+      const idx = state.wishlist.indexOf(bookId);
+      if (idx >= 0) {
+        state.wishlist.splice(idx, 1);
+        showToast("Removed from wishlist");
+      } else {
+        state.wishlist.push(bookId);
+        showToast("Saved to wishlist");
+      }
+      saveState();
+      updateBadges();
+      renderBooks();
+    }
+
+    function openWishlistModal() {
+      const items = state.books.filter(b => state.wishlist.includes(b.id));
+      const body = document.getElementById("wishlistModalBody");
+      if (!items.length) {
+        body.innerHTML = `<p style="color:var(--muted);text-align:center;padding:24px;">No books in your wishlist yet.</p>`;
+      } else {
+        body.innerHTML = items.map(b => `
+          <div class="cart-item">
+            <div>
+              <strong class="bn">${b.title}</strong>
+              <div style="font-size:0.82rem;color:var(--muted);">${b.author} &bull; ৳${b.price}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-primary btn-sm" onclick="addToCart('${b.id}');closeModal('wishlistModal');">Add to Cart</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleWishlist('${b.id}');openWishlistModal();">Remove</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("wishlistModal").classList.add("open");
+    }
+
+    function openCheckoutModal() {
+      if (!state.cart.length) {
+        showToast("Please add at least one book first");
+        return;
+      }
+      const { subtotal, deliveryFee, discount, total } = getCartTotals();
+      document.getElementById("checkoutReviewBox").innerHTML = `
+        <div style="font-weight:700;color:var(--navy);margin-bottom:6px;">Order Summary (${state.cart.reduce((s,i)=>s+i.qty,0)} items)</div>
+        <div class="summary-line"><span>Subtotal</span><span>৳${subtotal}</span></div>
+        ${discount > 0 ? `<div class="summary-line" style="color:var(--success);"><span>Discount</span><span>-৳${discount}</span></div>` : ""}
+        <div class="summary-line"><span>Delivery</span><span>৳${deliveryFee}</span></div>
+        <div class="summary-total"><span>Total</span><span>৳${total}</span></div>
+      `;
+      closeCartDrawer();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      const { subtotal, zone, deliveryFee, discount, total } = getCartTotals();
+      const orderId = "BH-" + Math.floor(1050 + Math.random() * 8900);
+      const order = {
+        id: orderId,
+        customer: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        city: document.getElementById("custCity").value.trim(),
+        address: document.getElementById("custAddress").value.trim(),
+        payment: document.getElementById("custPayment").value,
+        zone,
+        subtotal,
+        deliveryFee,
+        discount,
+        total,
+        status: "Pending",
+        createdAt: new Date().toISOString().slice(0, 10),
+        items: state.cart.map(i => ({ ...i }))
+      };
+
+      state.orders.unshift(order);
+      state.cart = [];
+      state.couponApplied = false;
+      saveState();
+      updateBadges();
+      closeModal("checkoutModal");
+      document.getElementById("checkoutForm").reset();
+      if (state.adminUnlocked) renderAdminPanel();
+      openReceiptModal(orderId);
+      showToast(`Order ${orderId} placed successfully!`);
+    }
+
+    function openReceiptModal(orderId) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      document.getElementById("receiptPrintArea").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:16px;">
+          <div>
+            <div class="serif-logo" style="font-size:1.5rem;font-weight:700;color:var(--navy);">Book Haven BD</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Order Receipt &bull; Date: ${order.createdAt}</div>
+          </div>
+          <div style="text-align:right;">
+            <strong style="color:var(--navy);">${order.id}</strong><br />
+            <span style="font-size:0.82rem;color:var(--gold);font-weight:700;">Status: ${order.status}</span>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;margin-bottom:14px;">
+          <strong>Customer:</strong> ${order.customer} (${order.phone})<br />
+          <strong>Address:</strong> ${order.address}, ${order.city}<br />
+          <strong>Payment Method:</strong> ${order.payment}
+        </p>
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            ${order.items.map(i => `<tr><td class="bn">${i.title}</td><td>${i.qty}</td><td>৳${i.price * i.qty}</td></tr>`).join("")}
+          </tbody>
+        </table>
+        <div style="margin-top:14px;">
+          <div class="summary-line"><span>Subtotal</span><span>৳${order.subtotal}</span></div>
+          ${order.discount > 0 ? `<div class="summary-line"><span>Discount</span><span>-৳${order.discount}</span></div>` : ""}
+          <div class="summary-line"><span>Delivery Charge</span><span>৳${order.deliveryFee}</span></div>
+          <div class="summary-total"><span>Total Amount</span><span>৳${order.total}</span></div>
+        </div>
+      `;
+      document.getElementById("receiptModal").classList.add("open");
+    }
+
+    function openTrackModal() {
+      document.getElementById("trackResultBox").innerHTML = "";
+      document.getElementById("trackModal").classList.add("open");
+    }
+
+    function searchOrderStatus() {
+      const code = (document.getElementById("trackInput").value || "").trim().toUpperCase();
+      const found = state.orders.find(o => o.id.toUpperCase() === code);
+      const box = document.getElementById("trackResultBox");
+      if (!found) {
+        box.innerHTML = `<p style="color:var(--danger);font-size:0.88rem;">No order found with ID "${code}". Try BH-1041 or a newly placed order ID.</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <div style="background:var(--bg);padding:14px;border-radius:10px;border:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${found.id}</strong>
+            <span class="tag-pill" style="background:var(--navy);">${found.status}</span>
+          </div>
+          <p style="font-size:0.86rem;margin-top:8px;">
+            Customer: <strong>${found.customer}</strong><br />
+            Destination: ${found.city} &bull; Payment: ${found.payment}<br />
+            Total: <strong>৳${found.total}</strong>
+          </p>
+          <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="closeModal('trackModal');openReceiptModal('${found.id}');">View Receipt</button>
+        </div>
+      `;
+    }
+
+    function toggleAdminAuth() {
+      if (state.adminUnlocked) {
+        document.getElementById("adminSection").classList.add("active");
+        renderAdminPanel();
+        document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const pin = prompt("Enter Admin PIN (Default: 1234):");
+      if (pin === "1234") {
+        state.adminUnlocked = true;
+        document.getElementById("adminSection").classList.add("active");
+        renderAdminPanel();
+        document.getElementById("adminSection").scrollIntoView({ behavior: "smooth" });
+        showToast("Admin mode unlocked");
+      } else if (pin !== null) {
+        showToast("Incorrect PIN");
+      }
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("adminSection").classList.remove("active");
+    }
+
+    function renderAdminPanel() {
+      const revenue = state.orders.reduce((s, o) => s + o.total, 0);
+      const inStockCount = state.books.filter(b => b.inStock).length;
+      document.getElementById("adminStats").innerHTML = `
+        <div class="admin-stat"><span>Total Books</span><strong>${state.books.length}</strong></div>
+        <div class="admin-stat"><span>Available in Stock</span><strong>${inStockCount}</strong></div>
+        <div class="admin-stat"><span>Total Orders</span><strong>${state.orders.length}</strong></div>
+        <div class="admin-stat"><span>Order Volume</span><strong>৳${revenue}</strong></div>
+      `;
+
+      document.getElementById("adminBooksTable").innerHTML = state.books.map(b => `
+        <tr>
+          <td class="bn"><strong>${b.title}</strong><br><span style="font-size:0.75rem;color:var(--muted);">${b.category}</span></td>
+          <td>৳${b.price}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="toggleStock('${b.id}')">
+              ${b.inStock ? "In Stock" : "Out"}
+            </button>
+          </td>
+          <td>
+            <button class="btn btn-outline btn-sm" style="color:var(--danger);border-color:#FECACA;" onclick="deleteBook('${b.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("adminOrdersTable").innerHTML = state.orders.map(o => `
+        <tr>
+          <td><strong>${o.id}</strong><br><span style="font-size:0.74rem;color:var(--muted);">${o.createdAt}</span></td>
+          <td>${o.customer}<br><span style="font-size:0.74rem;color:var(--muted);">${o.phone}</span></td>
+          <td><strong>৳${o.total}</strong></td>
+          <td>
+            <select onchange="updateOrderStatus('${o.id}', this.value)" style="padding:5px 8px;font-size:0.78rem;">
+              ${["Pending", "Confirmed", "Shipped", "Delivered"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td>
+          <td><button class="btn btn-outline btn-sm" onclick="openReceiptModal('${o.id}')">Invoice</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function handleAddBook(e) {
+      e.preventDefault();
+      const title = document.getElementById("newBookTitle").value.trim();
+      const author = document.getElementById("newBookAuthor").value.trim();
+      const category = document.getElementById("newBookCategory").value;
+      const price = Number(document.getElementById("newBookPrice").value);
+      const oldPriceVal = Number(document.getElementById("newBookOldPrice").value);
+      const desc = document.getElementById("newBookDesc").value.trim() || "Curated book available at Book Haven BD.";
+
+      const newBook = {
+        id: "bk-" + Date.now(),
+        title,
+        author,
+        category,
+        price,
+        oldPrice: oldPriceVal > price ? oldPriceVal : 0,
+        inStock: true,
+        gradient: "linear-gradient(135deg, #18345E 0%, #244A80 100%)",
+        desc
+      };
+
+      state.books.unshift(newBook);
+      saveState();
+      renderBooks();
+      renderAdminPanel();
+      document.getElementById("addBookForm").reset();
+      showToast(`Published "${title}"`);
+    }
+
+    function toggleStock(id) {
+      const book = state.books.find(b => b.id === id);
+      if (!book) return;
+      book.inStock = !book.inStock;
+      saveState();
+      renderBooks();
+      renderAdminPanel();
+    }
+
+    function deleteBook(id) {
+      state.books = state.books.filter(b => b.id !== id);
+      saveState();
+      renderBooks();
+      renderAdminPanel();
+      showToast("Book removed");
+    }
+
+    function updateOrderStatus(orderId, status) {
+      const order = state.orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = status;
+      saveState();
+      renderAdminPanel();
+      showToast(`${orderId} updated to ${status}`);
+    }
+
+    function exportStoreBackup() {
+      const blob = new Blob([JSON.stringify({ books: state.books, orders: state.orders }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "book-haven-bd-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON downloaded");
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      renderBooks();
+      renderAdminPanel();
+      updateBadges();
+      showToast("Demo data restored");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // Initialize
+    renderLogos();
+    renderCategoryTabs();
+    renderBooks();
+    renderCombos();
+    updateBadges();
+  </script>
+</body>
+</html>
