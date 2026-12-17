@@ -1,13 +1,14 @@
 # Book Haven BD
 
-A complete, ready-to-host storefront and admin panel for **Book Haven BD**, featuring:
-- Navy (`#18345E`) & Warm Gold (`#C79B44`) branding with custom circular book-and-sunburst SVG logo and favicon
-- Category filtering, search, sorting, quick-view book details, and wishlist
-- Combo bundles, delivery zones (Inside Dhaka `৳70`, Outside Dhaka `৳130`), coupon `HAVEN10` (10% off), and Cash on Delivery / bKash / Nagad checkout
-- Order tracking, printable order receipt, and PIN-protected Admin Panel (`PIN: 1234`)
+বাংলাদেশের অনলাইন বইয়ের দোকান। একটি `index.html` ফাইল ও `img` ফোল্ডারেই পুরো সাইট, কোনো বিল্ড লাগে না।
 
-## Quick Deploy on GitHub Pages
-1. Create a new repository on GitHub (e.g., `book-haven-bd`).
-2. Upload `index.html` to the root of the `main` branch.
-3. Go to **Settings > Pages**, set **Source** to **Deploy from a branch** (`main` / `/ (root)`), and save.
-4. Open `https://<your-username>.github.io/book-haven-bd/`.
+- নেভি ও গোল্ড ব্র্যান্ডিং, Amazon-স্টাইল হেডার ও ব্যানার স্লাইডার
+- সার্চ, ক্যাটাগরি, ফিল্টার, সর্টিং, বইয়ের বিস্তারিত, উইশ লিস্ট ও কার্ট
+- ক্যাশ অন ডেলিভারি / বিকাশ / নগদ চেকআউট, কুপন `HAVEN10` (১০% ছাড়)
+- অর্ডার WhatsApp-এ পাঠানোর বাটন
+
+## বই ও দাম বদলানো
+`index.html`-এর `var RAW=[` অংশে প্রতিটি বইয়ের ছবির নম্বর, নাম, লেখক, ক্যাটাগরি, দাম, ডিসকাউন্ট %, রেটিং ও রিভিউ সংখ্যা আছে। ছবি `img/` ফোল্ডারে।
+
+## GitHub Pages
+Settings > Pages > Deploy from a branch > `main` / `/ (root)`।
